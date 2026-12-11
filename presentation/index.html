@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AgriScan – Présentation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Diaporama sans dépendance : ouvrir ce fichier dans le navigateur, puis F11 (plein écran). */
+  :root { --ink:#16180f; --forest:#1a2511; --forest2:#243316; --lime:#b9db6a; --leaf:#4a6623; --mint:#f1f5e7; --cream:#f2f2ef; --gray:#737373; --amber:#b45309; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--forest); color: #fff;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center;
+    padding: 6vh 8vw 9vh; gap: 2.4vh; }
+  .slide.active { display: flex; animation: in .35s ease; }
+  @keyframes in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .light { background: var(--cream); color: var(--ink); }
+  .dark  { background: var(--forest); }
+
+  h1 { font-size: clamp(32px, 5.4vw, 84px); line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.6vw, 58px); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  p, li { font-size: clamp(16px, 1.75vw, 28px); line-height: 1.45; margin: 0; }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: 1.4vh; }
+  .tag { font-size: clamp(12px, 1.1vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: var(--lime); font-weight: 700; }
+  .light .tag { color: var(--leaf); }
+  .muted { opacity: .72; }
+  .lime { color: var(--lime); }
+  .light .lime { color: var(--leaf); }
+  .file { display: inline-block; font-family: Consolas, monospace; font-size: clamp(13px, 1.3vw, 21px); background: rgba(185,219,106,.16);
+    color: var(--lime); padding: .25em .7em; border-radius: 999px; }
+  .light .file { background: var(--mint); color: var(--leaf); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; }
+  .card { background: #fff; color: var(--ink); border-radius: 2vw; padding: 2.2vh 1.6vw; display: grid; gap: .8vh; }
+  .dark .card { background: var(--forest2); color: #fff; }
+  .card b { font-size: clamp(16px, 1.8vw, 28px); }
+  .card span { font-size: clamp(13px, 1.3vw, 21px); opacity: .75; line-height: 1.4; }
+  .big { font-size: clamp(30px, 4vw, 64px); }
+
+  /* schéma d'architecture */
+  .flow { display: flex; align-items: stretch; justify-content: center; gap: 1.2vw; }
+  .box { flex: 1; border-radius: 2vw; padding: 2.6vh 1.4vw; background: var(--forest2); display: grid; gap: .8vh; align-content: start; text-align: center; }
+  .box b { font-size: clamp(18px, 2vw, 32px); color: var(--lime); }
+  .box span { font-size: clamp(12px, 1.2vw, 20px); opacity: .8; }
+  .arrow { align-self: center; font-size: clamp(22px, 3vw, 48px); color: var(--lime); }
+  .stack2 { display: grid; gap: 1.2vh; }
+  .stack2 .box { padding: 1.6vh 1vw; }
+
+  pre { margin: 0; background: #0d1308; color: #e8f0d8; padding: 2.4vh 2vw; border-radius: 1.4vw; overflow: hidden;
+    font-family: Consolas, "Courier New", monospace; font-size: clamp(12px, 1.35vw, 22px); line-height: 1.5; }
+  pre .k { color: var(--lime); } pre .c { color: #8a9a74; } pre .s { color: #f2c46b; }
+
+  ol.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 1.5vh; }
+  ol.steps li { counter-increment: s; display: flex; gap: 1.2vw; align-items: baseline; }
+  ol.steps li::before { content: counter(s); flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--lime);
+    color: var(--ink); font-weight: 800; display: grid; place-items: center; font-size: .8em; }
+  ol.steps small { opacity: .65; font-size: .8em; }
+  img.photo { width: 100%; max-height: 62vh; object-fit: cover; border-radius: 2vw; box-shadow: 0 2vh 6vh rgba(0,0,0,.35); }
+  table { border-collapse: collapse; width: 100%; font-size: clamp(14px, 1.5vw, 24px); }
+  td, th { text-align: left; padding: 1.1vh .8vw; border-bottom: 1px solid rgba(255,255,255,.14); }
+  th { color: var(--lime); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; }
+  td:first-child { font-family: Consolas, monospace; color: var(--lime); white-space: nowrap; }
+
+  /* arborescence et « qui fait quoi » : une couleur par rôle */
+  :root { --c-ui: #b9db6a; --c-be: #7cc4ff; --c-db: #f5b042; --c-ai: #d9a0ff; }
+  .tree-cols { grid-template-columns: 1.35fr 1fr; align-items: center; }
+  pre.tree { font-size: clamp(11px, 1.2vw, 21px); line-height: 1.6; }
+  pre .ui, .lg.ui b { color: var(--c-ui); } pre .be, .lg.be b { color: var(--c-be); }
+  pre .db, .lg.db b { color: var(--c-db); } pre .ai, .lg.ai b { color: var(--c-ai); }
+  pre .ui, pre .be, pre .db, pre .ai { font-weight: 700; }
+  .legend { display: grid; gap: 1.4vh; }
+  .lg { background: var(--forest2); border-radius: 1.4vw; padding: 1.6vh 1.2vw; border-left: .5vw solid; display: grid; gap: .4vh; }
+  .lg.ui { border-color: var(--c-ui); } .lg.be { border-color: var(--c-be); }
+  .lg.db { border-color: var(--c-db); } .lg.ai { border-color: var(--c-ai); }
+  .lg b { font-size: clamp(15px, 1.7vw, 27px); }
+  .lg span { font-size: clamp(12px, 1.25vw, 20px); opacity: .8; }
+  .cards.four { grid-template-columns: repeat(4, 1fr); }
+  .cards.four .card { border-top: .6vh solid; align-content: start; }
+  .card.ui { border-color: var(--c-ui); } .card.be { border-color: var(--c-be); }
+  .card.db { border-color: var(--c-db); } .card.ai { border-color: var(--c-ai); }
+  .card .role { font-size: clamp(14px, 1.5vw, 24px); font-weight: 700; opacity: 1; color: var(--leaf); }
+
+  /* interface : progression, aide, notes */
+  #bar { position: fixed; left: 0; top: 0; height: .6vh; background: var(--lime); transition: width .3s; z-index: 10; }
+  #count { position: fixed; right: 2vw; bottom: 2vh; font-size: 14px; opacity: .55; z-index: 10; }
+  #hint { position: fixed; left: 2vw; bottom: 2vh; font-size: 13px; opacity: .45; z-index: 10; }
+  body.on-light #count, body.on-light #hint { color: var(--ink); }
+  .notes { display: none; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.88); color: #fff; padding: 2.4vh 4vw;
+    font-size: clamp(15px, 1.5vw, 24px); line-height: 1.5; z-index: 20; display: none; max-height: 45vh; overflow: auto; }
+  #notes.show { display: block; }
+  #notes b { color: var(--lime); }
+</style>
+</head>
+<body>
+
+<!-- 1 ─ Titre -->
+<section class="slide dark">
+  <div class="cols">
+    <div style="display:grid; gap:3vh">
+      <span class="tag">Hackathon · Projet AgriScan</span>
+      <h1>Savoir en une photo si une <span class="lime">tomate est malade</span></h1>
+      <p class="muted">Application mobile · Python · FastAPI · Gemini · SQLite</p>
+    </div>
+    <img class="photo" src="../static/images/leaf_scan.jpg" alt="Feuille de tomate atteinte de septoriose">
+  </div>
+  <div class="notes"><b>Accroche (30 s).</b> « Une tache sur une feuille de tomate : est-ce grave ? Aujourd'hui, un agriculteur attend souvent un technicien. Notre idée : une photo, une réponse. »</div>
+</section>
+
+<!-- 2 ─ Le but -->
+<section class="slide light">
+  <span class="tag">Le but</span>
+  <h2>Une seule question : ma plante est-elle <span class="lime">malade ou saine ?</span></h2>
+  <div class="cards">
+    <div class="card"><b>⏱️ Vite</b><span>Une photo suffit, le résultat arrive en quelques secondes.</span></div>
+    <div class="card"><b>🧑‍🌾 Simple</b><span>Une réponse claire : « anomalie ou maladie » ou « aucune anomalie ».</span></div>
+    <div class="card"><b>🍅 Ciblé</b><span>L'application ne traite que la tomate : un diagnostic plus fiable.</span></div>
+  </div>
+  <div class="notes"><b>Message clé.</b> Le but n'est pas de remplacer un expert, mais de dire vite « il y a un problème / il n'y en a pas », puis de nommer la maladie probable et son type.</div>
+</section>
+
+<!-- 3 ─ Le parcours -->
+<section class="slide dark">
+  <span class="tag">Le parcours utilisateur</span>
+  <h2>De la photo au verdict en <span class="lime">4 étapes</span></h2>
+  <div class="cards">
+    <div class="card"><b>1 · Photo</b><span>Caméra du téléphone ou import d'un fichier. Contrôle réel de la netteté et de la lumière.</span></div>
+    <div class="card"><b>2 · Analyse</b><span>La photo part vers notre backend, qui interroge l'IA Gemini.</span></div>
+    <div class="card"><b>3 · Verdict</b><span>Malade ou saine, nom et type de la maladie, gravité, indice de confiance.</span></div>
+  </div>
+  <p class="muted">4 · Conseils d'action, puis enregistrement dans l'historique (base de données).</p>
+  <div class="notes"><b>À dire.</b> La qualité de la photo est vérifiée avant l'envoi (variance du laplacien pour la netteté, luminosité moyenne) : on n'envoie pas à l'IA une photo floue.</div>
+</section>
+
+<!-- 4 ─ Architecture -->
+<section class="slide dark">
+  <span class="tag">Architecture</span>
+  <h2>Trois blocs, <span class="lime">un rôle chacun</span></h2>
+  <div class="flow">
+    <div class="box"><b>Frontend</b><span>Streamlit<br>les écrans, la caméra</span><span class="file">app.py · agriscan/</span></div>
+    <div class="arrow">⇄</div>
+    <div class="box"><b>Backend</b><span>FastAPI<br>les règles, la clé API</span><span class="file">backend/main.py</span></div>
+    <div class="arrow">⇉</div>
+    <div class="stack2">
+      <div class="box"><b>IA</b><span>API Gemini</span><span class="file">backend/gemini.py</span></div>
+      <div class="box"><b>Base de données</b><span>SQLite</span><span class="file">backend/database.py</span></div>
+    </div>
+  </div>
+  <p class="muted">Le frontend ne parle jamais directement à Gemini ni à la base : tout passe par l'API.</p>
+  <div class="notes"><b>Pourquoi un backend ?</b> 1) la clé API reste secrète côté serveur ; 2) le frontend est remplaçable (mobile natif plus tard) ; 3) la logique et les données sont au même endroit.</div>
+</section>
+
+<!-- 4b ─ Arborescence -->
+<section class="slide dark">
+  <span class="tag">Le dossier du projet</span>
+  <h2>Chaque dossier a <span class="lime">un rôle</span></h2>
+  <div class="cols tree-cols">
+<pre class="tree">Hackathon/
+├─ <span class="ui">app.py</span>            <span class="c"># point d'entrée de l'interface</span>
+├─ <span class="ui">agriscan/</span>         <span class="c"># INTERFACE</span>
+│  ├─ pages/         <span class="c">#   18 écrans (1 fichier = 1 écran)</span>
+│  ├─ ui/  styles/   <span class="c">#   composants, icônes, CSS</span>
+│  ├─ api.py         <span class="c">#   appelle le backend</span>
+│  └─ ai.py          <span class="c">#   réponse de l'IA → écran</span>
+├─ <span class="be">backend/</span>          <span class="c"># BACKEND</span>
+│  ├─ <span class="be">main.py</span>        <span class="c">#   les routes FastAPI</span>
+│  ├─ <span class="ai">gemini.py</span>      <span class="c">#   appel du modèle d'IA</span>
+│  ├─ <span class="db">database.py</span>    <span class="c">#   requêtes SQL</span>
+│  └─ <span class="db">agriscan.db</span>    <span class="c">#   la BASE DE DONNÉES (fichier)</span>
+├─ <span class="ai">.env</span>              <span class="c"># clé API Gemini (secrète)</span>
+├─ static/ references/ presentation/
+└─ requirements.txt  README.md</pre>
+    <div class="legend">
+      <div class="lg ui"><b>🖥️ Interface</b><span>Ce que l'utilisateur voit et touche.</span></div>
+      <div class="lg be"><b>⚙️ Backend</b><span>Le serveur qui reçoit les demandes et décide.</span></div>
+      <div class="lg db"><b>🗄️ Base de données</b><span>Là où tout est conservé : comptes, analyses.</span></div>
+      <div class="lg ai"><b>🧠 Modèle d'IA</b><span>L'expert qui regarde la photo : Gemini.</span></div>
+    </div>
+  </div>
+  <div class="notes"><b>Point important.</b> Le modèle d'IA n'est <i>pas dans le dossier</i> : il tourne chez Google. Dans le projet, il y a seulement la façon de lui parler : <code>gemini.py</code> (le prompt et l'appel) et <code>.env</code> (la clé qui nous identifie). Le fichier <code>agriscan.db</code> est la base : c'est un simple fichier, créé automatiquement au premier lancement du backend. Les dossiers <code>static/</code> (photos d'exemple) et <code>references/</code> (le design PDF) servent à l'interface mais ne contiennent pas de logique.</div>
+</section>
+
+<!-- 4c ─ Qui fait quoi -->
+<section class="slide light">
+  <span class="tag">Qui fait quoi</span>
+  <h2>L'image du <span class="lime">restaurant</span></h2>
+  <div class="cards four">
+    <div class="card ui"><b>🖥️ Interface</b><span class="role">La salle</span><span>Le client choisit et commande : il prend la photo et lit le verdict.</span><span class="file">Streamlit</span></div>
+    <div class="card be"><b>⚙️ Backend</b><span class="role">Le serveur</span><span>Il prend la commande, la transmet, applique les règles et rapporte la réponse.</span><span class="file">FastAPI</span></div>
+    <div class="card db"><b>🗄️ Base de données</b><span class="role">Les archives</span><span>On y range les comptes et chaque analyse pour la retrouver plus tard.</span><span class="file">SQLite</span></div>
+    <div class="card ai"><b>🧠 Modèle d'IA</b><span class="role">L'expert consulté</span><span>Il examine la photo et rend son avis : malade ou saine, laquelle, quel type.</span><span class="file">Gemini</span></div>
+  </div>
+  <p class="muted">Le client ne parle jamais directement à l'expert ni aux archives : tout passe par le serveur.</p>
+  <div class="notes"><b>Fil conducteur.</b> Suivre une commande : le client envoie la photo (interface) → le serveur la reçoit (backend) → il la fait examiner (IA) → il range le résultat si le client le demande (base de données) → il répond à la salle. Si quelqu'un demande « pourquoi pas directement ? » : la clé secrète, la sécurité et la possibilité de remplacer l'interface (application mobile) sans toucher au reste.</div>
+</section>
+
+<!-- 5 ─ Frontend -->
+<section class="slide light">
+  <span class="tag">Le frontend · Streamlit</span>
+  <h2>Une maquette fidèle, <span class="lime">en Python pur</span></h2>
+  <div class="cols">
+    <ul>
+      <li>18 écrans reproduits depuis le design (PDF UX Pilot)</li>
+      <li>Vraie caméra du navigateur (<code>st.camera_input</code>)</li>
+      <li>Contrôle qualité de la photo : netteté, lumière</li>
+      <li>Aucun appel direct à l'IA : seulement <code>agriscan/api.py</code></li>
+    </ul>
+    <div class="card"><b>À montrer</b><span class="file">agriscan/api.py</span><span>36 lignes : une fonction par route du backend.</span>
+      <span class="file">agriscan/pages/analyzing.py</span><span>45 lignes : envoie la photo, reçoit le diagnostic.</span></div>
+  </div>
+  <div class="notes"><b>Code à ouvrir.</b> api.py : montrer <code>analyze()</code> qui fait un POST de la photo. analyzing.py : animation, puis <code>api.analyze(...)</code>, puis on garde la réponse en session.</div>
+</section>
+
+<!-- 6 ─ Backend -->
+<section class="slide dark">
+  <span class="tag">Le backend · FastAPI</span>
+  <h2>Une fonction = <span class="lime">une route</span></h2>
+  <div class="cols">
+<pre><span class="k">@app.post</span>(<span class="s">"/analyze"</span>)
+<span class="k">def</span> analyze(image: UploadFile):
+    result = gemini.analyze_image(image.file.read())
+    <span class="k">if not</span> result.get(<span class="s">"is_tomato"</span>):
+        <span class="k">raise</span> HTTPException(422, <span class="s">"Aucune tomate…"</span>)
+    <span class="k">return</span> result</pre>
+    <table>
+      <tr><th>Route</th><th>Rôle</th></tr>
+      <tr><td>POST /register</td><td>Créer un compte</td></tr>
+      <tr><td>POST /login</td><td>Se connecter</td></tr>
+      <tr><td>POST /analyze</td><td>Photo → diagnostic</td></tr>
+      <tr><td>POST /analyses</td><td>Enregistrer</td></tr>
+      <tr><td>GET /analyses</td><td>Historique</td></tr>
+    </table>
+  </div>
+  <p class="muted">Documentation automatique et testable : <span class="file">http://127.0.0.1:8000/docs</span></p>
+  <div class="notes"><b>Moment fort.</b> Ouvrir /docs (Swagger) : montrer qu'on peut tester l'API sans le frontend. FastAPI génère cette page tout seul à partir du code.</div>
+</section>
+
+<!-- 7 ─ IA -->
+<section class="slide light">
+  <span class="tag">L'intelligence artificielle · Gemini</span>
+  <h2>On ne <span class="lime">code pas</span> le diagnostic : on le demande</h2>
+  <div class="cols">
+    <ul>
+      <li>La photo est envoyée avec un <b>prompt</b> d'expert des maladies de la tomate</li>
+      <li>Le modèle répond en <b>JSON</b> : malade / saine, maladie, type, gravité, confiance, conseils</li>
+      <li>Photo qui n'est pas une tomate → refusée</li>
+      <li>Seule la photo quitte l'application : aucune donnée personnelle</li>
+    </ul>
+    <div class="card"><b>À montrer</b><span class="file">backend/gemini.py</span>
+      <span>64 lignes : le prompt, l'exemple de JSON attendu, l'appel HTTP. La clé vient du fichier <code>.env</code>.</span></div>
+  </div>
+  <div class="notes"><b>Honnêteté.</b> Le résultat est une estimation, d'où l'indice de confiance et le rappel « consultez un spécialiste ». On peut montrer le prompt : c'est lui qui impose « malade ou saine » et la liste fermée des types de maladie.</div>
+</section>
+
+<!-- 8 ─ Base de données -->
+<section class="slide dark">
+  <span class="tag">La base de données · SQLite</span>
+  <h2>Deux tables, <span class="lime">tout est là</span></h2>
+  <div class="cols">
+<pre><span class="k">CREATE TABLE</span> users (
+  id, full_name, email <span class="k">UNIQUE</span>,
+  password_hash,   <span class="c">-- jamais en clair</span>
+  created_at
+);
+
+<span class="k">CREATE TABLE</span> analyses (
+  id, user_id → users,
+  disease, status, confidence,
+  result_json,     <span class="c">-- réponse de Gemini</span>
+  image, created_at
+);</pre>
+    <div class="stack2">
+      <div class="card"><b>🔐 Comptes</b><span>Mot de passe haché (PBKDF2 + sel).</span></div>
+      <div class="card"><b>🗂️ Historique</b><span>Chaque analyse enregistrée avec sa photo.</span></div>
+      <div class="card"><b>👀 Visible en direct</b><span>Barre latérale de l'app : « Voir la base de données ».</span></div>
+    </div>
+  </div>
+  <div class="notes"><b>Démo.</b> La base contient déjà 4 analyses d'exemple (fichier seed.py) : l'historique et les chiffres de l'accueil viennent d'elle. Avant/après : cliquer « Enregistrer l'analyse », puis activer « Voir la base de données » dans la barre latérale : une nouvelle ligne apparaît dans la table analyses.</div>
+</section>
+
+<!-- 9 ─ Démo -->
+<section class="slide dark">
+  <span class="tag">Démo en direct</span>
+  <h2>Ce que nous allons <span class="lime">montrer</span></h2>
+  <ol class="steps">
+    <li><span>Connexion avec le compte de démo <small>(champs pré-remplis)</small></span></li>
+    <li><span>Scanner une tomate <small>→ photo d'une feuille malade</small></span></li>
+    <li><span>Verdict : « Votre cas présente une anomalie ou une maladie » <small>+ nom et type</small></span></li>
+    <li><span>Enregistrer l'analyse <small>→ la ligne apparaît dans la base de données</small></span></li>
+    <li><span>Photo d'une tomate saine, puis d'un objet <small>→ « aucune anomalie » / refus</small></span></li>
+    <li><span>Swagger <span class="file">/docs</span> <small>→ tester l'API sans l'interface</small></span></li>
+  </ol>
+  <div class="notes"><b>Avant de commencer (checklist).</b> 1) Terminal 1 : <code>uvicorn backend.main:app --reload</code> ; 2) Terminal 2 : <code>streamlit run app.py</code> ; 3) sidebar : « Backend connecté » + « Gemini configuré » ; 4) préparer 3 photos : feuille malade, tomate saine, objet quelconque ; 5) plan B si le réseau tombe : montrer Swagger et la base, ou les exemples de l'historique.</div>
+</section>
+
+<!-- 10 ─ Limites et suite -->
+<section class="slide light">
+  <span class="tag">Limites et suite</span>
+  <h2>Ce que nous <span class="lime">savons</span> et ce qui vient ensuite</h2>
+  <div class="cols">
+    <div class="card"><b>Limites assumées</b>
+      <span>• Estimation, pas un diagnostic médical<br>• Une seule culture : la tomate<br>• Dépend d'Internet et du quota Gemini<br>• Base locale SQLite (prototype)</span></div>
+    <div class="card"><b>Prochaines étapes</b>
+      <span>• Autres cultures (pomme de terre, poivron…)<br>• Application mobile native, mode hors-ligne<br>• Alertes météo et suivi dans le temps<br>• Base PostgreSQL et authentification renforcée</span></div>
+  </div>
+  <div class="notes"><b>Questions probables.</b> « Précision ? » → on affiche une confiance et on invite à confirmer. « Et la vie privée ? » → seule la photo est envoyée, la clé reste côté serveur. « Pourquoi FastAPI ? » → rapide à écrire, Swagger automatique.</div>
+</section>
+
+<!-- 11 ─ Fin -->
+<section class="slide dark" style="align-items:center; text-align:center">
+  <h1>Merci !</h1>
+  <p class="muted">Des questions ?</p>
+  <p><span class="file">README.md</span> &nbsp; installation · architecture · base de données</p>
+  <div class="notes"><b>Clôture.</b> Rappeler le but : une photo, une réponse claire — malade ou saine.</div>
+</section>
+
+<div id="bar"></div>
+<div id="hint">← → naviguer · N notes · F plein écran</div>
+<div id="count"></div>
+<div id="notes"></div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const notes = document.getElementById("notes");
+  let i = Number(location.hash.slice(1)) || 0;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    document.body.classList.toggle("on-light", slides[i].classList.contains("light"));
+    document.getElementById("bar").style.width = ((i + 1) / slides.length * 100) + "%";
+    document.getElementById("count").textContent = (i + 1) + " / " + slides.length;
+    notes.innerHTML = slides[i].querySelector(".notes")?.innerHTML || "";
+    history.replaceState(null, "", "#" + i);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) show(i + 1);
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) show(i - 1);
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key.toLowerCase() === "n") notes.classList.toggle("show");
+    else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.addEventListener("click", (e) => show(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
+  show(i);
+</script>
+</body>
+</html>

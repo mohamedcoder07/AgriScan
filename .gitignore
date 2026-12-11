@@ -1,0 +1,16 @@
+# Secrets locaux (clé API) – ne jamais versionner
+.env
+.streamlit/secrets.toml
+*.pem
+
+# Base de données locale (comptes + analyses)
+backend/*.db
+
+# Environnements et caches Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Réglages locaux de Claude Code
+.claude/

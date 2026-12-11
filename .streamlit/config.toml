@@ -1,0 +1,19 @@
+[server]
+# Sert le dossier ./static sous l'URL /app/static/ (images de l'application)
+enableStaticServing = true
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#4a6623"
+backgroundColor = "#f2f2ef"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#16180f"
+font = "sans-serif"

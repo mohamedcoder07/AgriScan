@@ -1,0 +1,77 @@
+/* ════════ 14 · Résultat ════════ */
+.result-hero { position: relative; height: 218px; background-size: cover; background-position: center 35%; }
+.result-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0) 40%); }
+.result-hero .ring { position: absolute; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.2); }
+.result-hero .ring--a { top: 98px; left: 27%; }
+.result-hero .ring--b { top: 132px; left: 62%; width: 16px; height: 16px; }
+.marker-label { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 6px 12px;
+  font-size: 10px; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; z-index: 2; }
+.marker-label .ic { color: var(--amber); }
+.result-card { position: relative; z-index: 3; margin-top: -54px; background: #fff; border-radius: 32px; padding: 18px; box-shadow: 0 10px 30px rgba(20,24,10,.1); }
+/* Verdict : tomate malade ou saine */
+.verdict { display: flex; align-items: center; gap: 12px; padding: 11px 14px 11px 11px; border-radius: 22px; margin-bottom: 4px; }
+.verdict__ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; }
+.verdict small { display: block; font-size: 10.5px; font-weight: 500; opacity: .75; }
+.verdict b { display: block; font-size: 15.5px; line-height: 1.25; letter-spacing: -.01em; margin-top: 1px; }
+.verdict--sick { background: var(--amber-bg); color: var(--amber); }
+.verdict--sick .verdict__ic { background: #f59d0a; }
+.verdict--ok { background: var(--mint); color: #34491a; }
+.verdict--ok .verdict__ic { background: var(--leaf); }
+.kv-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; font-size: 12px; color: var(--gray); border-bottom: 1px solid #eeeee9; }
+.kv-row b { color: var(--ink); font-size: 13px; }
+.kv-row + .kv-row { border-bottom: 0; padding-top: 11px; }
+.metrics2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.m2 { background: #f2f2ef; border-radius: 22px; padding: 12px 13px; }
+.m2 small { display: block; font-size: 10px; color: var(--gray); }
+.m2 b { display: block; font-size: 21px; margin: 4px 0 9px; letter-spacing: -.01em; }
+.sev--warn { color: var(--amber); }
+.sev--ok { color: var(--leaf); }
+.bar { height: 4px; border-radius: 4px; background: #dcdcd6; }
+.bar span { display: block; height: 100%; border-radius: 4px; background: var(--leaf-2); }
+.segs { display: flex; gap: 4px; }
+.segs i { flex: 1; height: 4px; border-radius: 4px; background: #dcdcd6; }
+.segs i.yellow { background: #fabe24; }
+.segs i.orange { background: #f59d0a; }
+.segs i.red { background: #db2525; }
+.card-text--dark { color: var(--gray-2); font-size: 12px; line-height: 1.55; margin: 14px 0 0; }
+.st-key-result-actions { gap: 8px !important; }
+.st-key-result-actions > * { flex: 1 1 0 !important; min-width: 0; width: auto !important; }
+.disclaimer { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 13px 14px; border-radius: 20px; background: #f7f6f2;
+  border: 1px solid #ecece6; color: var(--gray); font-size: 10.5px; line-height: 1.5; }
+.disclaimer .ic { color: var(--gray-3); flex: none; margin-top: 1px; }
+.badge--plain { background: #fff; color: var(--ink); }
+
+/* ════════ 15 · Détails de la maladie ════════ */
+.detail-hero { position: relative; height: 200px; border-radius: 0 0 32px 32px; background-size: cover; background-position: center; }
+.detail-hero::before { content: ""; position: absolute; inset: 0; border-radius: 0 0 32px 32px; background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 40%, rgba(0,0,0,.35)); }
+.detail-hero__zoom, .detail-hero__count { position: absolute; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+  border-radius: 999px; background: rgba(20,26,14,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 10.5px; font-weight: 500; }
+.detail-hero__zoom { left: 14px; }
+.detail-hero__count { right: 14px; }
+.latin { font-style: italic; color: var(--gray); font-size: 12px; margin: 3px 0 0; }
+.pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.pics span { height: 86px; border-radius: 22px; background-size: cover; background-position: center; }
+.card--about { margin-top: 16px; }
+.card--about b { font-size: 13px; }
+.sq { width: 34px; height: 34px; border-radius: 12px; background: var(--mint); color: var(--leaf); display: grid; place-items: center; flex: none; }
+.card--sym { margin-top: 10px; padding: 16px 18px 6px; }
+.card--sym .card-title { margin: 0 0 4px; font-size: 13px; }
+.sym { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 12px; border-top: 1px solid #eeeee9; }
+.card-title + .sym { border-top: 0; }
+.sym__ic { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.sym__ic--orange { background: #ffedd5; color: #c2410c; }
+.sym__ic--yellow { background: #fef9c3; color: #ca8a04; }
+.sym__ic--red { background: #ffe4e0; color: #dc4a26; }
+.card-dark { background: var(--forest-2); border-radius: 30px; padding: 16px; margin-top: 10px; color: #fff; }
+.card-dark h3 { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 0 0 12px; }
+.card-dark h3 .ic { color: var(--lime); }
+.factors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.factor { background: rgba(255,255,255,.08); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 10px; line-height: 1.35; min-height: 74px; }
+.factor .ic { color: var(--lime); }
+
+/* ════════ 16 · Recommandations ════════ */
+.reco { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 24px; padding: 13px 14px; }
+.reco__n { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.reco__ic { width: 38px; height: 38px; border-radius: 13px; background: var(--mint); color: var(--leaf); display: grid; place-items: center; flex: none; }
+.reco b { display: block; font-size: 12.5px; }
+.reco small { display: block; font-size: 10.5px; color: var(--gray); line-height: 1.4; margin-top: 2px; }

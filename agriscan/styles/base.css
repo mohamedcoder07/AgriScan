@@ -1,0 +1,100 @@
+/* ════════ Jetons de design (palette relevée dans le PDF) ════════ */
+:root {
+  --ink: #16180f;
+  --forest: #1a2511;
+  --forest-2: #243316;
+  --lime: #b9db6a;
+  --leaf: #4a6623;
+  --leaf-2: #59792a;
+  --mint: #f1f5e7;
+  --mint-2: #e3ecd1;
+  --cream: #f2f2ef;
+  --cream-2: #f7f6f2;
+  --gray: #737373;
+  --gray-2: #525252;
+  --gray-3: #a3a3a3;
+  --amber: #b45309;
+  --amber-bg: #fff4dc;
+  --red: #db2525;
+  --page-bg: #f2f2ef;
+  --w: 390px;
+  --pad: 14px;
+  --font: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ════════ Neutralisation du chrome Streamlit ════════ */
+html, body, .stApp, button, input, textarea, select { font-family: var(--font) !important; }
+.stApp { background: var(--page-bg) !important; color: var(--ink); }
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"],
+footer, #MainMenu { display: none !important; }
+[data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
+
+/* Colonne « téléphone » centrée */
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: var(--w) !important;
+  padding: 0 var(--pad) 120px !important;
+  margin: 0 auto;
+  position: relative;
+}
+[data-testid="stMain"], [data-testid="stAppViewContainer"] { overflow-x: hidden; }
+[data-testid="stVerticalBlock"] { gap: 0 !important; }
+.stElementContainer { margin: 0 !important; }
+.stMarkdown p, [data-testid="stHtml"] { margin: 0; }
+a { text-decoration: none; color: inherit; }
+
+/* Icônes : `st.html` supprime les <svg>, on dessine donc chaque icône avec un masque CSS.
+   Le masque (défini en style inline) donne la forme, `currentColor` donne la couleur. */
+.ic, .ic-color { display: inline-block; flex: none; vertical-align: middle; }
+.ic { background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.ic-color { background-repeat: no-repeat; background-position: center; background-size: contain; }
+
+/* Panneau de démonstration (barre latérale) */
+[data-testid="stSidebar"] { background: #fff; }
+[data-testid="stSidebar"] h3 { font-size: 15px; letter-spacing: .01em; }
+/* Les règles globales ci-dessus (gap 0, libellés 10 px) sont faites pour l'écran mobile :
+   on rétablit des espacements et tailles normaux dans la barre latérale. */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .8rem !important; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] { margin: 0 0 4px; min-height: 0; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCheckbox"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { font-size: 13px !important; line-height: 1.4; color: var(--gray-2); }
+[data-testid="stSidebar"] [data-testid="stAlert"] p { font-size: 13px; }
+
+/* Notifications */
+[data-testid="stToast"], [data-testid="stToastContainer"] > div {
+  border-radius: 999px !important; background: var(--ink) !important; color: #fff !important;
+}
+[data-testid="stToast"] * { color: #fff !important; }
+
+/* ════════ Zones cliquables : vrai st.button invisible superposé ════════ */
+[class*="st-key-ck-"], [class*="st-key-hs-"], [class*="st-key-topbar-"] { position: relative; }
+[class*="st-key-btn-"] { margin: 0 !important; }
+[class*="st-key-btn-"] [data-testid="stButton"] { width: 100% !important; height: 100% !important; }
+[class*="st-key-btn-"] button {
+  opacity: 0; width: 100% !important; height: 100% !important; min-height: 0 !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important; cursor: pointer;
+  position: absolute; inset: 0; background: transparent !important;
+}
+/* Bloc cliquable couvrant son contenu */
+[class*="st-key-ck-"] > .stElementContainer:has(button),
+[class*="st-key-ck-"] > [data-testid="stElementContainer"]:has(button) {
+  position: absolute !important; inset: 0; z-index: 5; width: 100% !important; height: 100% !important;
+}
+/* Zones d'angle (barres supérieures) */
+[class*="st-key-hs-"] { position: absolute; z-index: 6; width: 42px; height: 42px; }
+[class*="st-key-btn-tbl-"], [class*="st-key-btn-tbr-"] {
+  position: absolute !important; z-index: 6; width: 42px !important; height: 42px !important; top: 46px;
+}
+[class*="st-key-btn-tbl-"] { left: 0; }
+[class*="st-key-btn-tbr-"] { right: 0; }
+/* Barre superposée à une image : prend toute la largeur de l'écran */
+[class*="st-key-topbar-ov-"] { position: absolute !important; top: 0; left: 0; right: 0; z-index: 8; padding: 0 var(--pad); }
+[class*="st-key-topbar-ov-"] [class*="st-key-btn-tbl-"] { left: var(--pad); }
+[class*="st-key-topbar-ov-"] [class*="st-key-btn-tbr-"] { right: var(--pad); }
+/* Effet de survol / appui sur le contenu sous-jacent */
+[class*="st-key-ck-"]:has(button:hover) .cta,
+[class*="st-key-ck-"]:has(button:hover) .fbtn { filter: brightness(1.06); }
+[class*="st-key-ck-"]:has(button:active) .cta,
+[class*="st-key-ck-"]:has(button:active) .fbtn { transform: scale(.985); }

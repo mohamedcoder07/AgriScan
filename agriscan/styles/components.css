@@ -1,0 +1,93 @@
+/* ════════ Barre d'état ════════ */
+.sb { height: 44px; display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 24px 0 26px; font-size: 13.5px; font-weight: 600; color: var(--ink); position: relative; z-index: 4; }
+.sb--light { color: #fff; }
+.sb--off { height: 14px; }
+.sb__icons { display: flex; align-items: center; gap: 6px; }
+
+/* ════════ Barres supérieures ════════ */
+.topbar { display: flex; align-items: center; justify-content: space-between; height: 42px; margin: 2px 0 0; position: relative; z-index: 4; }
+.topbar--overlay { margin: 2px 0 0; }
+.topbar__center { flex: 1; text-align: center; font-size: 12.5px; color: var(--gray); font-weight: 500; }
+.topbar__center--title { color: #fff; font-size: 14px; font-weight: 600; }
+.rbtn { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; }
+.rbtn--white { background: #fff; color: var(--ink); }
+.rbtn--glass { background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); }
+.rbtn--dark { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.1); }
+.rbtn--none { visibility: hidden; }
+
+/* Pastille logo */
+.logo { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px;
+  font-weight: 600; font-size: 14px; letter-spacing: .01em; }
+.logo__mark { width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+.logo--glass { background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.logo--white { background: #fff; color: var(--ink); }
+.logo--white .logo__mark { background: var(--ink); color: var(--lime); }
+
+/* ════════ Boutons ════════ */
+.cta { display: flex; align-items: center; height: 54px; border-radius: 999px; padding: 5px; font-weight: 600;
+  font-size: 14.5px; transition: filter .15s, transform .1s; }
+.cta__icon, .cta__thumb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.cta__thumb { background-size: cover; background-position: center; border: 2px solid rgba(255,255,255,.25); }
+.cta__label { flex: 1; text-align: center; }
+.cta .chev { display: flex; margin-right: 12px; align-items: center; }
+.cta .chev .ic { margin-left: -5px; }
+.cta .chev .ic:nth-child(1) { opacity: .3; }
+.cta .chev .ic:nth-child(2) { opacity: .55; }
+.cta--ink { background: var(--ink); color: #fff; }
+.cta--ink .cta__icon { background: #fff; color: var(--ink); }
+.cta--white { background: #fff; color: var(--ink); }
+.cta--white .cta__icon { background: var(--forest); color: var(--lime); }
+.cta--white .chev { color: var(--ink); }
+.cta--lime { background: var(--lime); color: var(--ink); }
+.cta--lime .cta__icon { background: var(--ink); color: var(--lime); }
+
+.fbtn { display: flex; align-items: center; justify-content: center; gap: 9px; height: 50px; border-radius: 999px;
+  font-weight: 600; font-size: 13.5px; transition: filter .15s, transform .1s; }
+.fbtn .ic { color: var(--leaf); }
+.fbtn--white { background: #fff; color: var(--ink); }
+.fbtn--soft { background: #ebebe6; color: var(--ink); }
+.fbtn--glass { background: rgba(255,255,255,.07); color: #fff; border: 1px solid rgba(255,255,255,.14); }
+.fbtn--glass .ic { color: var(--lime); }
+.fbtn--tight { height: 44px; font-size: 12px; }
+
+/* CTA flottant (bas d'écran) */
+/* Pas de `left`/`transform` : un élément fixe sans `left` reste aligné sur sa colonne,
+   donc centré avec l'écran mobile même quand la barre latérale est ouverte. */
+[class*="st-key-ck-cta-float"] { position: fixed !important; bottom: 18px;
+  width: min(calc(var(--w) - 2 * var(--pad)), calc(100vw - 2 * var(--pad))); z-index: 50; }
+
+/* ════════ Cartes, badges, puces ════════ */
+.card { background: #fff; border-radius: 28px; padding: 18px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge--amber { background: var(--amber-bg); color: var(--amber); }
+.badge--amber .badge__dot { background: #f59d0a; }
+.badge--green { background: #eaf1db; color: #34491a; }
+.badge--green .badge__dot { background: var(--leaf); }
+.badge--glass { background: rgba(20,26,14,.55); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.badge--white { background: rgba(255,255,255,.92); color: var(--amber); }
+.badge--red { background: var(--red); color: #fff; }
+
+.title-xl { font-size: 26px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.subtitle { font-size: 12.5px; line-height: 1.5; color: var(--gray); margin: 8px 0 0; }
+.section-title { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+.px { padding-left: 4px; padding-right: 4px; }
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.chip-link { display: inline-flex; align-items: center; gap: 4px; background: #fff; border-radius: 999px;
+  padding: 7px 12px; font-size: 11.5px; font-weight: 600; }
+
+/* Chevrons »»» (utilisés dans les boutons principaux) */
+.chev { display: inline-flex; }
+
+/* ════════ Barre de navigation inférieure ════════ */
+div.st-key-bottomnav { position: fixed !important; bottom: 16px; box-sizing: border-box;
+  width: min(calc(var(--w) - 2 * var(--pad)), calc(100vw - 2 * var(--pad))); z-index: 60; display: flex !important; flex-direction: row !important;
+  background: #fff; border-radius: 999px; padding: 9px 12px 8px; box-shadow: 0 10px 30px rgba(20,24,10,.16); }
+div.st-key-bottomnav > * { flex: 1 1 0 !important; min-width: 0; }
+.nav__item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--gray); font-weight: 500; padding: 1px 0; }
+.nav__ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--gray); margin-bottom: -1px; }
+.nav__item.is-active { color: var(--ink); font-weight: 700; }
+.nav__item.is-active .nav__ic { background: var(--ink); color: #fff; }
